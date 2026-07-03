@@ -1,0 +1,34 @@
+name: Daily Diet Card News
+
+on:
+  schedule:
+    # 22:10 UTC = 07:10 KST (next day)
+    - cron: "10 22 * * *"
+  workflow_dispatch: {}
+
+jobs:
+  generate-and-send:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Install dependencies
+        run: npm install
+
+      - name: Generate card news and send to Telegram
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: node generate-cardnews.js
+
+      - name: Upload generated slides (debug artifact)
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: card-news-output
+          path: output/
+          retention-days: 7

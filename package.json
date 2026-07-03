@@ -1,0 +1,11 @@
+{
+  "name": "diet-cardnews",
+  "private": true,
+  "version": "1.0.0",
+  "scripts": {
+    "generate": "node generate-cardnews.js"
+  },
+  "dependencies": {
+    "puppeteer": "^23.0.0"
+  }
+}
