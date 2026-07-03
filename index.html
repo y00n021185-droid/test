@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>tomy__atomy | 애터미 알려주는 남자</title>
+<style>
+  :root {
+    --green-dark: #1f4d3a;
+    --green: #2e7d5b;
+    --green-light: #8fc9a9;
+    --beige: #f7f3ea;
+    --cream: #fffdf8;
+    --gold: #c9a24b;
+    --text: #2b2b2b;
+    --muted: #6b6b6b;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: "Pretendard", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+    background: var(--beige);
+    color: var(--text);
+    line-height: 1.6;
+  }
+  .wrap { max-width: 480px; margin: 0 auto; background: var(--cream); min-height: 100vh; box-shadow: 0 0 40px rgba(0,0,0,0.06); }
+
+  /* Hero */
+  .hero {
+    background: linear-gradient(160deg, var(--green-dark), var(--green));
+    color: #fff;
+    padding: 56px 28px 40px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::after {
+    content: "";
+    position: absolute;
+    bottom: -60px; right: -40px;
+    width: 200px; height: 200px;
+    background: rgba(255,255,255,0.06);
+    border-radius: 50%;
+  }
+  .avatar {
+    width: 96px; height: 96px;
+    border-radius: 50%;
+    background: var(--green-light);
+    border: 3px solid rgba(255,255,255,0.7);
+    margin: 0 auto 16px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 36px;
+    color: var(--green-dark);
+    font-weight: 700;
+  }
+  .hero h1 { font-size: 22px; font-weight: 700; letter-spacing: 0.3px; }
+  .hero .handle { font-size: 14px; color: rgba(255,255,255,0.75); margin-top: 4px; }
+  .hero .followers { margin-top: 14px; font-size: 13px; color: rgba(255,255,255,0.85); }
+  .hero .followers b { color: var(--gold); font-size: 15px; }
+
+  .bio {
+    margin-top: 20px;
+    font-size: 14px;
+    color: rgba(255,255,255,0.92);
+    background: rgba(255,255,255,0.08);
+    border-radius: 14px;
+    padding: 16px 18px;
+    text-align: left;
+  }
+  .bio p { margin: 2px 0; }
+
+  /* CTA buttons in hero */
+  .cta-row {
+    display: flex;
+    gap: 10px;
+    margin-top: 22px;
+  }
+  .cta-row a {
+    flex: 1;
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 600;
+    padding: 12px 0;
+    border-radius: 999px;
+    text-align: center;
+    transition: transform 0.15s ease;
+  }
+  .cta-row a:active { transform: scale(0.97); }
+  .cta-primary { background: var(--gold); color: #2b2200; }
+  .cta-secondary { background: rgba(255,255,255,0.14); color: #fff; border: 1px solid rgba(255,255,255,0.4); }
+
+  /* Content sections */
+  .section-title {
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--green-dark);
+    margin: 36px 28px 14px;
+  }
+  .cards { padding: 0 20px; display: flex; flex-direction: column; gap: 12px; }
+  .card {
+    background: #fff;
+    border: 1px solid #eee0c4;
+    border-radius: 16px;
+    padding: 18px 20px;
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+  }
+  .card .emoji {
+    font-size: 24px;
+    width: 44px; height: 44px;
+    background: var(--beige);
+    border-radius: 12px;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+  }
+  .card h3 { font-size: 15px; color: var(--text); margin-bottom: 4px; }
+  .card p { font-size: 13px; color: var(--muted); }
+
+  /* Links section */
+  .links {
+    margin: 40px 20px 0;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .link-btn {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: #fff;
+    border: 1.5px solid var(--green);
+    color: var(--green-dark);
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 14px;
+    padding: 15px 20px;
+    border-radius: 14px;
+  }
+  .link-btn .arrow { color: var(--green); font-size: 16px; }
+  .link-btn.filled {
+    background: var(--green-dark);
+    color: #fff;
+    border-color: var(--green-dark);
+  }
+  .link-btn.filled .arrow { color: var(--gold); }
+
+  footer {
+    margin-top: 48px;
+    padding: 24px 20px 36px;
+    text-align: center;
+    font-size: 12px;
+    color: var(--muted);
+  }
+  footer .quote {
+    font-size: 13px;
+    color: var(--green-dark);
+    font-weight: 600;
+    margin-bottom: 8px;
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="hero">
+    <div class="avatar">T</div>
+    <h1>tomy__atomy</h1>
+    <div class="handle">애터미 알려주는 남자</div>
+    <div class="followers">Threads 팔로워 <b>711</b>명과 함께하는 중</div>
+
+    <div class="bio">
+      <p>🌿 생필품 제대로 알려드립니다</p>
+      <p>🥗 다이어트는 팩트로 알려드립니다</p>
+      <p>💰 소비를 기회로 바꾸는 사람</p>
+    </div>
+
+    <div class="cta-row">
+      <a class="cta-primary" href="https://www.threads.com/@tomy__atomy" target="_blank" rel="noopener">Threads 팔로우</a>
+      <a class="cta-secondary" href="https://instagram.com/tomy__atomy" target="_blank" rel="noopener">Instagram</a>
+    </div>
+  </div>
+
+  <div class="section-title">이런 이야기를 전합니다</div>
+  <div class="cards">
+    <div class="card">
+      <div class="emoji">💡</div>
+      <div>
+        <h3>애터미 꿀팁</h3>
+        <p>알아두면 도움 되는 애터미 활용법과 정보를 쉽게 풀어드려요.</p>
+      </div>
+    </div>
+    <div class="card">
+      <div class="emoji">🥗</div>
+      <div>
+        <h3>다이어트 &amp; 건강 루틴</h3>
+        <p>느낌이 아닌 팩트로 알려주는 다이어트 습관과 건강 관리법.</p>
+      </div>
+    </div>
+    <div class="card">
+      <div class="emoji">🛒</div>
+      <div>
+        <h3>생필품 절약 노하우</h3>
+        <p>매일 쓰는 생필품, 똑똑하게 고르고 아끼는 방법을 공유합니다.</p>
+      </div>
+    </div>
+    <div class="card">
+      <div class="emoji">💰</div>
+      <div>
+        <h3>소비가 소득이 되는 구조</h3>
+        <p>단순한 소비를 기회로 바꾸는 구조를 이해하기 쉽게 설명해요.</p>
+      </div>
+    </div>
+    <div class="card">
+      <div class="emoji">🤖</div>
+      <div>
+        <h3>AI로 시간 절약하기</h3>
+        <p>일상과 업무의 시간을 아껴주는 AI 활용 팁을 소개합니다.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="section-title">더 알아보기</div>
+  <div class="links">
+    <a class="link-btn filled" href="https://litt.ly/sosoproject" target="_blank" rel="noopener">
+      <span>소소한 프로젝트 (전체 링크 모음)</span>
+      <span class="arrow">→</span>
+    </a>
+    <a class="link-btn" href="https://www.threads.com/@tomy__atomy" target="_blank" rel="noopener">
+      <span>Threads에서 소식 받아보기</span>
+      <span class="arrow">→</span>
+    </a>
+    <a class="link-btn" href="https://instagram.com/tomy__atomy" target="_blank" rel="noopener">
+      <span>Instagram 둘러보기</span>
+      <span class="arrow">→</span>
+    </a>
+  </div>
+
+  <footer>
+    <div class="quote">"소비를 기회로 바꾸는 가장 쉬운 방법"</div>
+    tomy__atomy · 랜딩페이지
+  </footer>
+
+</div>
+</body>
+</html>
