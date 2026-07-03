@@ -51,7 +51,9 @@
     font-size: 36px;
     color: var(--green-dark);
     font-weight: 700;
+    overflow: hidden;
   }
+  .avatar img { width: 100%; height: 100%; object-fit: cover; }
   .hero h1 { font-size: 22px; font-weight: 700; letter-spacing: 0.3px; }
   .hero .handle { font-size: 14px; color: rgba(255,255,255,0.75); margin-top: 4px; }
   .hero .followers { margin-top: 14px; font-size: 13px; color: rgba(255,255,255,0.85); }
@@ -163,7 +165,7 @@
 <div class="wrap">
 
   <div class="hero">
-    <div class="avatar">T</div>
+    <div class="avatar"><img src="profile.jpg" alt="tomy__atomy 프로필 사진"></div>
     <h1>tomy__atomy</h1>
     <div class="handle">애터미 알려주는 남자</div>
     <div class="followers">Threads 팔로워 <b>711</b>명과 함께하는 중</div>
